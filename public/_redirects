@@ -1,0 +1,3 @@
+# Cloudflare Pages (Voya B6.2): every invitation link is served by the static
+# fallback page with a 200 (a rewrite, not a redirect: the URL keeps its token).
+/i/*  /i/index.html  200

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The invitation token is in this page's URL: never send it anywhere (no referrer, no indexing, no third parties). -->
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FFF8EE" />
+    <meta name="color-scheme" content="light" />
+    <title>You're invited · Voya</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main class="invite" id="invite">
+      <img class="emblem" src="/src/assets/brand/voya-emblem.svg" alt="" width="64" height="64" />
+      <p class="eyebrow" id="eyebrow">A Voya invitation</p>
+      <h1 id="title">You’re invited to a plan on Voya</h1>
+      <p class="body" id="body">Open the invitation in the Voya app to see the details and answer.</p>
+      <a class="button" id="open" href="/">Open in Voya</a>
+      <p class="small" id="hint">Don’t have Voya yet? It’s coming soon to the App Store and Google Play. Install it, then open this link again.</p>
+      <a class="home" href="/">About Voya</a>
+    </main>
+    <script type="module" src="/src/invite.ts"></script>
+  </body>
+</html>

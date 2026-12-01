@@ -1,0 +1,6 @@
+{
+  "$comment": "Universal Links / App Links for https://voya.events/i/<token> (Voya B6.2). Public identifiers only, no secrets. teamId: the Apple Developer Team ID (10 characters). sha256: the SHA-256 fingerprints of the Android app signing certificate(s) (EAS / Play App Signing), AA:BB:... form. Leave teamId null / sha256 empty until known: the build then publishes valid association files that associate no app.",
+  "apple": { "teamId": null, "bundleIds": ["ae.voya.app"] },
+  "android": { "package": "ae.voya.app", "sha256": [] },
+  "paths": ["/i/*"]
+}

@@ -37,6 +37,9 @@ jobs:
       - name: Build (type-check + Vite)
         run: npm run build
 
+      - name: Check invitation links (association files, fallback page)
+        run: npm run check:links
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
