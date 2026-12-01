@@ -170,9 +170,10 @@ Planned, not yet built:
 
 ## Invitation links (Universal Links / App Links)
 
-Voya invitations are `https://voya.events/i/<token>`. With the app installed,
-iOS and Android open the app directly; otherwise `/i/<token>` shows a static
-fallback page (`i/index.html`, `src/invite.ts`) that offers "Open in Voya"
+Voya invitations are `https://voya.events/i/#<token>` (the token is in the
+fragment, so it never reaches a server log or a referrer). With the app
+installed, iOS and Android open the app directly; otherwise `/i/` shows a
+static fallback page (`i/index.html`, `src/invite.ts`) that offers "Open in Voya"
 (`voya://invite/<token>`). The page never calls the Voya API, shows no plan
 details, loads nothing from other origins, sends no referrer and is not
 indexed (`noindex`, `robots.txt`).
@@ -184,10 +185,9 @@ indexed (`noindex`, `robots.txt`).
   fingerprints) — both public identifiers. `npm run check:links` validates
   the config and the built files (CI runs it).
 - **Cloudflare Pages** (intended host): `public/_headers` serves both files
-  as `application/json` and hardens `/i/*`; `public/_redirects` rewrites
-  `/i/*` to the fallback page with a 200. Build command `npm run build`,
+  as `application/json` and hardens `/i/*`. Build command `npm run build`,
   output `dist`.
-- **GitHub Pages** (current host) ignores `_headers`/`_redirects`: `/i/*` is
-  served by `404.html` (a copy of the fallback page, HTTP 404) and the
-  association files as `application/octet-stream`. `public/.nojekyll` keeps
-  `.well-known` published.
+- **GitHub Pages** (current host) ignores `_headers`: the association files
+  are served as `application/octet-stream`. `public/.nojekyll` keeps
+  `.well-known` published; `404.html` (a copy of the page) answers unknown
+  paths with "This page isn't here".

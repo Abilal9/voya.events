@@ -7,8 +7,7 @@ import { androidAssociation, appleAssociation, loadAppLinks } from './app-links.
 /**
  * Voya B6.2: emits /.well-known/apple-app-site-association and
  * /.well-known/assetlinks.json from app-links.json, and copies the
- * invitation page to 404.html (GitHub Pages has no rewrites; Cloudflare Pages
- * uses public/_redirects instead).
+ * invitation page to 404.html (it says "This page isn't here" off /i/).
  */
 function appLinks(): Plugin {
   return {

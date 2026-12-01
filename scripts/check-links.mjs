@@ -12,7 +12,7 @@ if (existsSync('dist')) {
   for (const file of ['dist/.well-known/apple-app-site-association', 'dist/.well-known/assetlinks.json']) {
     JSON.parse(readFileSync(file, 'utf8'));
   }
-  for (const file of ['dist/i/index.html', 'dist/404.html', 'dist/_headers', 'dist/_redirects']) {
+  for (const file of ['dist/i/index.html', 'dist/404.html', 'dist/_headers']) {
     if (!existsSync(file)) throw new Error(`${file} is missing`);
   }
   const page = readFileSync('dist/i/index.html', 'utf8');

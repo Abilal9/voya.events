@@ -1,24 +1,25 @@
 import './invite.css';
 
 /**
- * The fallback page for https://voya.events/i/<token> (Voya B6.2), shown
+ * The fallback page for https://voya.events/i/#<token> (Voya B6.2), shown
  * when the app is not installed (or a browser opened the link directly).
  *
- * It discloses nothing about the plan: it never calls the Voya API, holds no
- * plan data and loads nothing from third parties. The token stays in the
- * address bar and in the custom-scheme link only (the page sends no
- * referrer and is not indexed). The app checks the invitation itself, after
- * sign-in, under current authorization.
+ * The token is in the URL fragment, which the browser never sends to any
+ * server: it reaches neither this host's logs nor a referrer. The page
+ * discloses nothing about the plan: it never calls the Voya API, holds no
+ * plan data and loads nothing from third parties. It only builds the
+ * `voya://invite/<token>` link; the app checks the invitation itself,
+ * after sign-in, under current authorization.
  */
-const TOKEN = /^\/i\/([A-Za-z0-9_-]{3,64})\/?$/;
+const TOKEN = /^#([A-Za-z0-9_-]{16,128})$/;
 
-const match = TOKEN.exec(window.location.pathname);
+const match = window.location.pathname.replace(/\/+$/, '') === '/i' ? TOKEN.exec(window.location.hash) : null;
 const open = document.getElementById('open') as HTMLAnchorElement | null;
 
 if (match && open) {
   open.href = `voya://invite/${match[1]}`;
 } else {
-  // Not an invitation link (also the GitHub Pages 404 fallback): say so plainly.
+  // Not an invitation link (also the 404 page): say so plainly.
   document.title = 'Page not found · Voya';
   const set = (id: string, text: string) => {
     const el = document.getElementById(id);
