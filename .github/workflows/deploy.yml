@@ -47,6 +47,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          # .well-known (Universal Links / App Links association files) and .nojekyll.
+          include-hidden-files: true
 
   deploy:
     needs: build
