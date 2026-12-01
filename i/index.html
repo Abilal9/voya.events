@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- The invitation token is in this page's URL: never send it anywhere (no referrer, no indexing, no third parties). -->
     <meta name="referrer" content="no-referrer" />
+    <!-- Also enforced where the host can't send headers (GitHub Pages ignores public/_headers). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#FFF8EE" />
     <meta name="color-scheme" content="light" />
